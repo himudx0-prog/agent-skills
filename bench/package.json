@@ -1,0 +1,13 @@
+{
+  "name": "agent-skills-bench",
+  "private": true,
+  "description": "CodSpeed benchmarks for the repository's Node.js tooling. Kept separate so the repository root stays dependency-free.",
+  "type": "module",
+  "scripts": {
+    "bench": "node tooling.bench.mjs"
+  },
+  "devDependencies": {
+    "@codspeed/tinybench-plugin": "^6.1.1",
+    "tinybench": "^5.1.0"
+  }
+}

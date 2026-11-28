@@ -117,6 +117,17 @@ This works cleanly when `jq` lives in its own directory (e.g. `/opt/homebrew/bin
 
 The hook's `command -v jq` check fails under the stripped `PATH`, the jq-missing fallback runs, and the test asserts the `jq is required` guidance in `additionalContext` instead of the meta-skill body.
 
+## Benchmarks
+
+`bench/tooling.bench.mjs` benchmarks the Node.js tooling: the trigger/routing pipeline in `scripts/run-evals.js` (tokenizing, building the TF-IDF corpus, ranking every eval prompt, the pairwise collision check) and the skill linter in `scripts/lib/skill-lint.js`. The benchmark dependencies live in `bench/package.json`, so the repository root stays dependency-free.
+
+```bash
+npm ci --prefix bench
+node bench/tooling.bench.mjs
+```
+
+The [CodSpeed workflow](.github/workflows/codspeed.yml) runs the same file on every pull request and on `main`, and CodSpeed comments on the pull request when a change makes the tooling slower or faster. To measure locally the way CI does, install the [CodSpeed CLI](https://codspeed.io/docs/cli) and run `codspeed run -m simulation -- node bench/tooling.bench.mjs`.
+
 ## Reporting Issues
 
 Open an issue if you find:
