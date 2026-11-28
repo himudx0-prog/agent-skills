@@ -759,4 +759,18 @@ function main(args = process.argv.slice(2)) {
 
 if (require.main === module) main();
 
-module.exports = { materializeWorkspace, parseGrading, clearGradingSlot, persistGradingOutcome, extractExecutorModel };
+module.exports = {
+  materializeWorkspace,
+  parseGrading,
+  clearGradingSlot,
+  persistGradingOutcome,
+  extractExecutorModel,
+  // Text pipeline and loaders, used by the benchmarks in bench/.
+  tokenize,
+  buildCorpus,
+  vec,
+  cosine,
+  rankSkills,
+  loadSkills,
+  loadCases,
+};
